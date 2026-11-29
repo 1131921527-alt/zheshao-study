@@ -3118,5 +3118,23 @@
     "summary": "【Google】TL;DR The Google Gemini app is testing a new Activity option containing Scheduled and Tasks tabs. These two tabs should let users check on their existing one-time tasks or ones they’ve scheduled to ru…",
     "impact": "",
     "uses": ""
+  },
+  "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/": {
+    "title_cn": "人类否认克劳德“受过破坏工作的训练”",
+    "summary": "【Anthropic】Anthropic has been trying to address accusations that the company’s chatbot Claude is sabotaging certain types of work.",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera": {
+    "title_cn": "三星正在测试一项可以改变已拍摄照片角度的功能",
+    "summary": "【The Verge】Android Authority found code in the beta for One UI 9.5 referring to a feature called Recompose that might let you change the angle of a photo after you've taken it. The code is part of Samsung's Phot…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/": {
+    "title_cn": "Sakana AI 首席执行官表示，其本土模型不仅仅关乎日本国家安全",
+    "summary": "【TechCrunch】Sakana AI aims to strengthen Japan’s industrial competitiveness with homegrown AI models.",
+    "impact": "",
+    "uses": ""
   }
 }
