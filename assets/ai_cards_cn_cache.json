@@ -3160,5 +3160,41 @@
     "summary": "【Android Authority】Credit: Hadlee Simons / Android Authority 2026 may have been the busiest year yet for emulation on Android devices. A big reason for this, for better or worse, is the proliferation of generative AI. T…",
     "impact": "",
     "uses": ""
+  },
+  "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world": {
+    "title_cn": "Anthropic 表示其人工智能并未违反当前的加密标准",
+    "summary": "【Anthropic】Early Sunday morning (or late Saturday night), Anthropic software engineer Steve Weis posted a cryptic message on X: \"Cryptography Incident Review Group,\" followed by a link to a bare-bones website. T…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/": {
+    "title_cn": "由于 Valve 被 AI 问题淹没，二月份的 Steam Next Fest 被取消",
+    "summary": "【Ars Technica】Valve has canceled the next edition of its Steam Next Fest demo promotion event, originally scheduled for February 2027, citing \"the recent substantial increase in games... shipping on Steam\" and the…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026": {
+    "title_cn": "Hushing Face 上的开源现状：2026 年秋季",
+    "summary": "【Hugging Face 官方动态】State of Open Source on Hugging Face: Fall 2026",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.androidauthority.com/ask-youtube-live-streams-3741466/": {
+    "title_cn": "现在询问 YouTube 可让您赶上迟到的直播",
+    "summary": "【Android Authority】TL;DR YouTube is expanding its conversational AI tool, Ask YouTube, to select live streams. Viewers can use the tool to catch up on what they’ve missed and ask follow-up questions without pausing play…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/": {
+    "title_cn": "OpenAI响应了Anthropic关于放缓人工智能发展的呼吁，但未提及具体细节",
+    "summary": "【OpenAI】A few hours after Anthropic's Dario Amodei proposed laws to pace AI, OpenAI's Sam Altman and Greg Brockman called for limits on superintelligence but offered no government role or enforcement.",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.androidauthority.com/galaxy-watch-8-classic-lte-deal-cyber-monday-3741429/": {
+    "title_cn": "购买支持LTE的Galaxy Watch 8 Classic，立省$150",
+    "summary": "【Android Authority】Samsung’s most traditional-looking smartwatch is a lot cheaper today. The Samsung Galaxy Watch 8 Classic 46mm with LTE is down to $399.99 on Amazon , $150 off its $549.99 list price. That’s 27% off an…",
+    "impact": "",
+    "uses": ""
   }
 }
