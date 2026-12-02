@@ -3196,5 +3196,41 @@
     "summary": "【Android Authority】Samsung’s most traditional-looking smartwatch is a lot cheaper today. The Samsung Galaxy Watch 8 Classic 46mm with LTE is down to $399.99 on Amazon , $150 off its $549.99 list price. That’s 27% off an…",
     "impact": "",
     "uses": ""
+  },
+  "https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/": {
+    "title_cn": "NVIDIA 的 Justin Boitano：为安全可靠的代理构建技术基础",
+    "summary": "【NVIDIA】Putting agents to work requires secure, trusted infrastructure — and NVIDIA and its partners are collaborating to build these systems for every industry, shared Justin Boitano, the company’s vice pres…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history": {
+    "title_cn": "谷歌将允许你选择退出人工智能培训而不会丢失你的搜索历史记录",
+    "summary": "【Google】Google is rolling out a new setting that lets you block its AI models from training on your activity without turning off your search history, as reported earlier by TechCrunch. It's a reversal of a po…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report": {
+    "title_cn": "据报道，谷歌计划利用人工智能“从根本上改变”搜索",
+    "summary": "【Google】Google plans to turn Search into a \"personal knowledge agent\" that knows your interests and can take action on your behalf, according to a report from Business Insider. In an internal roadmap outlinin…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.androidauthority.com/pixel-watch-wear-os-december-update-3741936/": {
+    "title_cn": "Google 为 Pixel Watch 3 及更高版本推出 Wear OS 7.1 更新",
+    "summary": "【Google】Credit: Harish Jonnalagadda / Android Authority TL;DR Google is rolling out a Wear OS 7.1 update to eligible Pixel Watches. The eligible smartwatches include the Pixel Watch 3, 4, and 5. The update ad…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/": {
+    "title_cn": "Meta Muse Charm 正式发售",
+    "summary": "【Meta】The social media giant's new line of AI wearables is officially on the market as one of this year's more expensive stocking stuffers.",
+    "impact": "",
+    "uses": ""
+  },
+  "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/": {
+    "title_cn": "忘记夸张吧。这就是 Anthropic 加密论文的真正含义。",
+    "summary": "【Anthropic】Over the weekend, much of the security world was in a tizzy over the possibility that an AI-assisted research paper describing a new encryption attack meant \" It’s the End of the World as We Know It .…",
+    "impact": "",
+    "uses": ""
   }
 }
