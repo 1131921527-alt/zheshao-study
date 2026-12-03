@@ -3232,5 +3232,47 @@
     "summary": "【Anthropic】Over the weekend, much of the security world was in a tizzy over the possibility that an AI-assisted research paper describing a new encryption attack meant \" It’s the End of the World as We Know It .…",
     "impact": "",
     "uses": ""
+  },
+  "https://news.samsung.com/global/infographic-european-masterpieces-from-kunsthistorisches-museum-vienna-come-to-life-on-samsung-art-tvs": {
+    "title_cn": "[信息图] 维也纳艺术史博物馆的欧洲杰作在三星艺术电视上栩栩如生",
+    "summary": "【Samsung】Home to the artistic legacy of the Habsburgs, Kunsthistorisches Museum Vienna houses masterpieces that have endured for centuries. Featuring works by Bruegel, Vermeer, Raphael, Rembrandt, and Caravagg…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.ithome.com/1/036/090.htm": {
+    "title_cn": "前 Ampere 联席 CEO Jeff Wittich 出任 AMD 数据中心 GPU 业务负责人",
+    "summary": "IT之家 12 月 3 日消息，AMD 当地时间昨日宣布 Jeff Wittich 加入公司，担任高级副总裁兼数据中心 GPU 业务总经理，向人工智能事业部高级副总裁 Vamsi Boppana 汇报工作。 Jeff Wittich 将领导 AMD 数据中心 GPU 产品和解决方案业务 ，推动路线图执行并加速 AMD Instinct 解决方案的采用。 IT之家注意到， Jeff Wittich 最近担任 Ampere Computing 联合首席执行官 ，此前则是这家 Arm 服务器 CPU 企业的首席产品官。他在 2019 年加入 Ampere 前在英特尔工作了 15 年。",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.androidauthority.com/google-home-premium-lite-3742371/": {
+    "title_cn": "Google Home Premium 可能很快就会添加新的“Lite”订阅",
+    "summary": "【Google】TL;DR Last year Google transformed Nest Aware into Home Premium, with two tiers: Standard and Advanced. Google’s latest Home app update includes strings suggesting those could be joined by a new Lite…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.androidauthority.com/google-home-tile-sizing-options-3742322/": {
+    "title_cn": "Google Home 可以通过磁贴大小选项使收藏夹更加可定制",
+    "summary": "【Google】Credit: Rita El Khoury / Android Authority TL;DR Google Home is working on resizable tiles for the Favorites dashboard. Users will have two size options: Small or Medium. Users will also have the opti…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/": {
+    "title_cn": "伯尼·桑德斯宣布人工智能进入“国家紧急状态”，并呼吁国会“防止人类灾难”",
+    "summary": "【百度】The senator's warning comes at a time when AI is front of mind on Capitol Hill as Nvidia CEO Jensen Huang testifies before various legislators.",
+    "impact": "",
+    "uses": ""
+  },
+  "https://openai.com/index/the-demand-for-frontier-intelligence": {
+    "title_cn": "对前沿情报的需求",
+    "summary": "【OpenAI】OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.",
+    "impact": "",
+    "uses": ""
+  },
+  "https://openai.com/business/customer-stories/leave-a-nest": {
+    "title_cn": "Leave a Nest 的 CIO 如何用他的点发现一张过时的幻灯片",
+    "summary": "【OpenAI】The day before a seminar, George Yoshida’s dot spotted an outdated slide. The CIO of Leave a Nest shares how his dot also helps him handle IT requests in Slack.",
+    "impact": "",
+    "uses": ""
   }
 }
