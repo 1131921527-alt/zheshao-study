@@ -3274,5 +3274,41 @@
     "summary": "【OpenAI】The day before a seminar, George Yoshida’s dot spotted an outdated slide. The CIO of Leave a Nest shares how his dot also helps him handle IT requests in Slack.",
     "impact": "",
     "uses": ""
+  },
+  "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/": {
+    "title_cn": "NVIDIA的Gilad Shainer：网络将服务器机架连接成“一台计算机”",
+    "summary": "【NVIDIA】When Gilad Shainer, senior vice president of networking at NVIDIA, looks at all the components of a super intelligence (SI) factory — from servers, CPUs, GPUs and LPUs to DPUs, NICs and switches — he…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.theverge.com/ai-artificial-intelligence/1050049/jensen-huang-disastrous-performance-congress": {
+    "title_cn": "硅谷，这是你们的王者吗？",
+    "summary": "【The Verge】You know, I was told by a lot of AI-boosters that Jensen Huang was an indispensable genius, that Nvidia - no, the entire AI industry - couldn't possibly do without him, that he was ferociously compete…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.androidauthority.com/google-meet-ai-video-recaps-3742804/": {
+    "title_cn": "Google Meet 现在可以将冗长的会议录像转变为简短的视频摘要",
+    "summary": "【Google】TL;DR Google Meet is introducing AI-generated video recaps to help users quickly catch up on missed meetings. Powered by Google Vids, the recaps combine AI-narrated takeaways with relevant clips from…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/": {
+    "title_cn": "在人工智能玩具向儿童传授刀具和性知识后，亚马逊收紧了安全规定",
+    "summary": "【Amazon】Amazon has begun requiring that AI-enabled children's toys go through an \"enhanced safety listing compliance\" pre-approval process before they can be sold on the platform. The move comes after a numbe…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.theverge.com/ai-artificial-intelligence/1049263/cisa-anthropic-openai-cryptographic-security-statement": {
+    "title_cn": "Anthropic、OpenAI 等公司正推动紧急升级至高级加密技术",
+    "summary": "【OpenAI】An alliance of major US tech giants is calling for organizations to swiftly adopt advanced encryption standards across their systems, backing US government &#8204;guidance for bolstering protections i…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate": {
+    "title_cn": "OpenAI因气候污染问题而被提起人权申诉",
+    "summary": "【OpenAI】OpenAI is failing to prevent \"human rights harms\" brought on by the effects of energy-hungry AI data centers on climate change, a new complaint filed with the United Nations Human Rights Council alleg…",
+    "impact": "",
+    "uses": ""
   }
 }
