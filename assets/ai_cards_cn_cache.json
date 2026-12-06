@@ -3334,5 +3334,35 @@
     "summary": "【Ars Technica】The big AI companies are fierce competitors, and there's not a whole lot they necessarily agree on. But they've been unanimous on one thing: that society will be upended by the technology they're deve…",
     "impact": "",
     "uses": ""
+  },
+  "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/": {
+    "title_cn": "YouTube 表示将取消订阅付费中的“全人工智能”曲目",
+    "summary": "【TechCrunch】YouTube stopped short of removing or fully demonetizing AI-generated music.",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation": {
+    "title_cn": "与奥德赛首席执行官奥利弗·卡梅伦一起训练你的机器人",
+    "summary": "【The Verge】We have a fun episode of Decoder today — a live taping we did at the AWS re:Invent conference with Oliver Cameron. He’s the CEO of Odyssey, an AI company building what are known as world models that c…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.androidauthority.com/the-coolest-galaxy-z-fold-8-case-3736522/": {
+    "title_cn": "这是（字面上）我测试过的最酷的 Galaxy Z Fold 8 保护壳",
+    "summary": "【Android Authority】Credit: Tushar Mehta / Android Authority I’ve spent more than three months with the Galaxy Z Fold 8 and cherished it for the most part . A few times I’ve felt dissatisfied when the phone heats up afte…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.androidauthority.com/vivo-x500-pro-max-vs-sony-full-frame-camera-3741291/": {
+    "title_cn": "我在 safari 上测试了 vivo X500 Pro Max，它击败了我价值 5,000 美元的相机",
+    "summary": "【vivo】Credit: Dhruv Bhutani / Android Authority A wildlife safari is perhaps the best excuse for lugging around a high-end full-frame camera and telephoto lens. That is, until you’re sitting in a bouncing s…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.androidauthority.com/chatgpt-multiple-gmail-accounts-3742712/": {
+    "title_cn": "我将多个 Gmail 帐户连接到 ChatGPT — 您也可以这样做",
+    "summary": "【OpenAI】A lot of us use multiple Gmail accounts to manage different parts of our lives — one personal, one for work, and a few project-specific ones. Each comes with its separate emails, calendar entries, and…",
+    "impact": "",
+    "uses": ""
   }
 }
