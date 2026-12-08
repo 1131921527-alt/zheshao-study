@@ -3394,5 +3394,41 @@
     "summary": "Agent框架也有苦涩的教训",
     "impact": "",
     "uses": ""
+  },
+  "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/": {
+    "title_cn": "Instinct 和 DoorDash 联手进行代理主导的交付",
+    "summary": "【TechCrunch】Want AI to order a burrito for you? A new partnership between Instinct and DoorDash threatens to bring a new level of automation to food delivery.",
+    "impact": "",
+    "uses": ""
+  },
+  "https://blogs.nvidia.com/blog/neurips-open-models-research/": {
+    "title_cn": "NVIDIA 开放模型邀请研究人员跨领域取得突破",
+    "summary": "【NVIDIA】Researchers are best equipped to solve the problems that have long stumped their fields. At NeurIPS, one of the world’s top machine learning conferences, NVIDIA is equipping researchers with open mode…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.androidauthority.com/google-job-listing-gemini-app-ads-3743703/": {
+    "title_cn": "Google Gemini 职位列表详细介绍了基于聊天上下文的广告计划",
+    "summary": "【Google】Credit: Megan Ellis / Android Authority TL;DR Google DeepMind is hiring an engineering director to develop ads for the Gemini app. The job listing describes using context from several messages in a Ge…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/": {
+    "title_cn": "Suno 希望通过新厂牌重新定义人工智能生成的音乐",
+    "summary": "【TechCrunch】The new label doesn't indicate that there was no or minimal use of AI in the creation process.",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.androidauthority.com/google-photos-recap-2026-3743572/": {
+    "title_cn": "Google Photos Recap 今天发布，带您 2026 年最美好的回忆",
+    "summary": "【Google】Credit: Google TL;DR Google Photos Recap is rolling out globally today. Recap will have personalized captions and curated stories if you have Gemini features enabled in Photos. Users can edit their Re…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/": {
+    "title_cn": "Copilot Fusion：编码代理中排名第一，成本仅为其三分之一",
+    "summary": "【GitHub】An hour-long coding task can take hundreds of model calls. Most of them are routine: read a file, run a test, fix an import. A few decide whether the task succeeds. Send every call to the most capable…",
+    "impact": "",
+    "uses": ""
   }
 }
