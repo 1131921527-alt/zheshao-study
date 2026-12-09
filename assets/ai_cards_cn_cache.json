@@ -3430,5 +3430,47 @@
     "summary": "【GitHub】An hour-long coding task can take hundreds of model calls. Most of them are routine: read a file, run a test, fix an import. A few decide whether the task succeeds. Send every call to the most capable…",
     "impact": "",
     "uses": ""
+  },
+  "https://www.androidauthority.com/coloros-17-oneplus-12r-3744144/": {
+    "title_cn": "OnePlus 12R 提前开始获取 ColorOS 17",
+    "summary": "【一加】Credit: Ryan Whitwam / Android Authority TL;DR Stable ColorOS 17 is available to some OnePlus 12R owners in India, eight days ahead of the scheduled December 15 rollout date. Owners who want the updat…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.androidauthority.com/google-meet-take-notes-for-me-languages-3744139/": {
+    "title_cn": "Google Meet 的自动笔记功能现已支持 25 种语言",
+    "summary": "【Google】TL;DR Google Meet can summarize your meetings through its “Take notes for me” tool for Google AI Ultra and Pro subscribers. While that initially supported just eight languages, that list is now expand…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/": {
+    "title_cn": "使用 gh secure 在两分钟内保护您的存储库",
+    "summary": "【GitHub】Maintainers care about security, but we hear again and again they often aren’t sure where to get started. You shouldn’t need a tour of repository settings to turn on basic security protections. gh sec…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://huggingface.co/blog/allenai/specter3": {
+    "title_cn": "SPECTER3：用于科学检索和专利检索的嵌入",
+    "summary": "【Hugging Face 官方动态】SPECTER3: Embeddings for scientific search and patent retrieval",
+    "impact": "",
+    "uses": ""
+  },
+  "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/": {
+    "title_cn": "微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话",
+    "summary": "【Microsoft】Microsoft Vice Chair and President Brad Smith is warning that AI is “slipping beyond our control,” as incidents in which agents take unauthorized actions, conceal them from human oversight, and discov…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety": {
+    "title_cn": "微软表示“人类已经失去了对人工智能的控制”，是时候对此采取行动了",
+    "summary": "【Microsoft】Microsoft President Brad Smith delivered a stark warning to a crowd gathered in Washington, DC, on Tuesday: \"Humanity has lost control, collectively, over the AI we have created.\" The response, he sai…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://openai.com/index/vulnerability-response-with-ai": {
+    "title_cn": "扩大对关键漏洞的协调响应",
+    "summary": "【OpenAI】Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
+    "impact": "",
+    "uses": ""
   }
 }
