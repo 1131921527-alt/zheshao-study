@@ -3472,5 +3472,41 @@
     "summary": "【OpenAI】Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
     "impact": "",
     "uses": ""
+  },
+  "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations": {
+    "title_cn": "OpenAI 表示 ChatGPT 针对涉及他人“暴力风险”的对话采取了新的干预措施",
+    "summary": "【OpenAI】OpenAI detailed new safeguards in ChatGPT to intervene in conversations that \"show persistent and concerning interest in violence,\" including automated in-chat warnings, ending conversations, and paus…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://www.androidauthority.com/google-home-december-update-energy-savings-camera-fixes-3744765/": {
+    "title_cn": "Google Home 更新提供了节能估算、摄像头可靠性改进等",
+    "summary": "【Google】TL;DR The Google Home app can now show eligible Nest thermostat users in the US and Canada how much money they’ve saved on energy. Nest thermostat users are also getting new notifications for HVAC pow…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/": {
+    "title_cn": "人工智能的杰文斯悖论可能正在失去动力",
+    "summary": "【TechCrunch】New research from Citadel Securities and corporate spending platform Ramp suggests AI's Jevons paradox, which has justified the AI infrastructure spending boom, is starting to show cracks.",
+    "impact": "",
+    "uses": ""
+  },
+  "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx": {
+    "title_cn": "在 Lenovo ThinkStation PGX (NVIDIA GB10) 上使用小语言模型可以在 24 小时内构建什么",
+    "summary": "【Hugging Face 官方动态】What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
+    "impact": "",
+    "uses": ""
+  },
+  "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/": {
+    "title_cn": "从算法到量子计算的创意编码",
+    "summary": "【GitHub】In this era of AI, people are creating more than ever, which is awesome. The catch is that so much of it starts to feel the same, with the same patterns and \"AI tells\" we can all spot from a mile away…",
+    "impact": "",
+    "uses": ""
+  },
+  "https://techcrunch.com/2026/12/09/chatgpt-is-once-again-apples-most-downloaded-free-iphone-app-in-the-us/": {
+    "title_cn": "ChatGPT 再次成为 Apple 在美国下载次数最多的免费 iPhone 应用程序",
+    "summary": "【OpenAI】ChatGPT was followed by Google Gemini, TikTok, WhatsApp, Google, Threads, YouTube, Instagram, Gmail, and CapCut.",
+    "impact": "",
+    "uses": ""
   }
 }
