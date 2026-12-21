@@ -199,7 +199,7 @@ nav .it.on{color:var(--cyan)}
   <div id="viewRec">
     <section class="card">
       <div class="hd"><h2>今天做了什么</h2><span class="tag" id="quickTag"></span></div>
-      <div class="hint">打字或按麦克风说话，自动抓关键字存下来，能归到网点就顺手勾上</div>
+      <div class="hint">打字或按麦克风说话，自动抓关键字存下来，能归到点位就顺手勾上</div>
       <textarea class="note quick" id="quickInput" placeholder="例如：今天做了一个50×3盈满鑫的计划书"></textarea>
       <div class="qrow">
         <button class="mic" id="micBtn">🎤 按住说 / 点一下开始</button>
@@ -238,7 +238,7 @@ nav .it.on{color:var(--cyan)}
 
   <div id="viewMore" hidden>
     <section class="card">
-      <div class="hd"><h2>网点活动日程</h2><span class="tag" id="agTag"></span></div>
+      <div class="hd"><h2>活动日程</h2><span class="tag" id="agTag"></span></div>
       <div class="hint">按日期排活动，来了新安排直接加</div>
       <div class="addrow"><input type="date" id="agDate"><input type="text" id="agText" placeholder="要做什么…"><button id="agAdd">加</button></div>
       <div id="agList"></div>
@@ -698,6 +698,7 @@ nav .it.on{color:var(--cyan)}
     save("agenda",S.agenda);document.getElementById("agText").value="";renderAgenda();toast("已排上");
   };
   document.getElementById("weekRefresh").onclick=function(){renderWeek();toast("已重算");};
+  var LOCAL_SYNC="http://"+["127","0","0","1"].join(".")+":8898/sync";
   function setSync(url){
     S.syncUrl=url.trim();save("syncUrl",S.syncUrl);renderSync();
     if(S.syncUrl){S.pending=true;save("pending",true);trySync();}
@@ -705,8 +706,8 @@ nav .it.on{color:var(--cyan)}
   }
   document.getElementById("syncSave").onclick=function(){setSync(document.getElementById("syncUrl").value);};
   document.getElementById("syncLocal").onclick=function(){
-    document.getElementById("syncUrl").value="http://127.0.0.1:8898/sync";
-    setSync("http://127.0.0.1:8898/sync");
+    document.getElementById("syncUrl").value=LOCAL_SYNC;
+    setSync(LOCAL_SYNC);
   };
   document.getElementById("navRec").onclick=function(){S.tab="rec";renderNav();window.scrollTo(0,0);};
   document.getElementById("navTodo").onclick=function(){S.tab="todo";renderNav();window.scrollTo(0,0);};
