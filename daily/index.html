@@ -255,7 +255,9 @@ nav .it.on{color:var(--cyan)}
       <div class="hd"><h2>自动回传</h2><span class="tag" id="syncTag"></span></div>
       <div class="hint">保存完自动送加密快照回网站；送不出去会排队、自动重试</div>
       <div class="addrow"><input type="text" id="syncUrl" placeholder="回传地址（可留空）"><button id="syncSave">存</button></div>
-      <div id="syncState"></div>
+      <div class="qtip2">电脑端点一下「用本机端点」就自动回传；手机端要能连到电脑的同网段地址。</div>
+      <button class="qsave" id="syncLocal" style="width:100%;margin-top:9px;font-size:13px;font-weight:700;color:#06121f;background:linear-gradient(135deg,rgba(56,225,255,.9),rgba(160,123,255,.9));border:none;border-radius:11px;padding:11px;min-height:42px;cursor:pointer">用本机端点（电脑）</button>
+      <div id="syncState" style="margin-top:10px"></div>
     </section>
   </div>
 </div>
@@ -696,9 +698,15 @@ nav .it.on{color:var(--cyan)}
     save("agenda",S.agenda);document.getElementById("agText").value="";renderAgenda();toast("已排上");
   };
   document.getElementById("weekRefresh").onclick=function(){renderWeek();toast("已重算");};
-  document.getElementById("syncSave").onclick=function(){
-    S.syncUrl=document.getElementById("syncUrl").value.trim();
-    save("syncUrl",S.syncUrl);renderSync();if(S.syncUrl)trySync();toast("地址已存本机");
+  function setSync(url){
+    S.syncUrl=url.trim();save("syncUrl",S.syncUrl);renderSync();
+    if(S.syncUrl){S.pending=true;save("pending",true);trySync();}
+    toast("地址已存本机，之后保存完自动回传");
+  }
+  document.getElementById("syncSave").onclick=function(){setSync(document.getElementById("syncUrl").value);};
+  document.getElementById("syncLocal").onclick=function(){
+    document.getElementById("syncUrl").value="http://127.0.0.1:8898/sync";
+    setSync("http://127.0.0.1:8898/sync");
   };
   document.getElementById("navRec").onclick=function(){S.tab="rec";renderNav();window.scrollTo(0,0);};
   document.getElementById("navTodo").onclick=function(){S.tab="todo";renderNav();window.scrollTo(0,0);};
