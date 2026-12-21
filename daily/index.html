@@ -92,6 +92,24 @@ header .out{font-size:12px;color:var(--mut);background:var(--panel2);border:1px 
 .note{width:100%;margin-top:12px;font-size:13px;color:var(--txt);background:var(--panel2);
   border:1px solid var(--line);border-radius:var(--r2);padding:10px;min-height:64px;outline:none;resize:vertical}
 .clr{font-size:11px;color:var(--mut2);background:none;border:none;padding:8px 0 0;cursor:pointer;text-decoration:underline}
+/* 随手记 / 语音 / 关键字 */
+.note.quick{min-height:84px;font-size:14px}
+.qrow{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.qrow button{flex:1;min-width:130px;font-size:13px;font-weight:700;color:var(--txt);
+  background:var(--panel2);border:1px solid var(--line);border-radius:var(--r2);
+  padding:11px;min-height:42px;cursor:pointer}
+.qrow .qsave{background:linear-gradient(135deg,rgba(56,225,255,.9),rgba(160,123,255,.9));color:#06121f;border:none}
+.qrow .mic.rec{background:rgba(255,107,129,.2);border-color:var(--red);color:var(--red)}
+.kbox{margin-top:10px;padding:10px;background:rgba(56,225,255,.06);border:1px solid var(--line);border-radius:var(--r2)}
+.kbox .kt{font-size:11px;color:var(--mut);margin-bottom:7px}
+.kw{display:inline-block;font-size:12px;font-weight:700;color:var(--cyan);background:rgba(56,225,255,.14);
+  border:1px solid rgba(56,225,255,.35);border-radius:20px;padding:5px 10px;margin:0 5px 5px 0}
+.qitem{display:flex;gap:8px;align-items:flex-start;padding:9px 2px;border-bottom:1px solid var(--line)}
+.qitem:last-child{border-bottom:none}
+.qitem .qi{flex:1;font-size:12px;color:var(--mut);line-height:1.6;word-break:break-word}
+.qitem .qk{font-size:12px;font-weight:700;color:var(--cyan)}
+.qitem .qd{font-size:14px;color:var(--mut2);cursor:pointer}
+.qtip2{font-size:11px;color:var(--mut2);margin-top:8px;line-height:1.6}
 /* 今日汇总 */
 .rec{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:var(--r2);padding:10px;margin-bottom:8px}
 .rec .rt{font-size:13px;font-weight:700;color:var(--cyan);margin-bottom:5px}
@@ -161,6 +179,18 @@ nav .it.on{color:var(--cyan)}
 
   <div id="viewRec">
     <section class="card">
+      <div class="hd"><h2>今天做了什么</h2><span class="tag" id="quickTag"></span></div>
+      <div class="hint">打字或按麦克风说话，自动抓关键字存下来，能归到网点就顺手勾上</div>
+      <textarea class="note quick" id="quickInput" placeholder="例如：今天做了一个50×3盈满鑫的计划书"></textarea>
+      <div class="qrow">
+        <button class="mic" id="micBtn">🎤 按住说 / 点一下开始</button>
+        <button class="qsave" id="quickSave">识别并记下</button>
+      </div>
+      <div class="kbox" id="kwBox" hidden></div>
+      <div id="quickList"></div>
+    </section>
+
+    <section class="card">
       <div class="hd"><h2>今天跑了几处</h2><span class="tag" id="brTag"></span></div>
       <div class="hint">点一处展开，找了谁、弄了什么事、谈了什么单、有什么进展，点一下即存</div>
       <div id="branchList"></div>
@@ -198,7 +228,7 @@ nav .it.on{color:var(--cyan)}
 (function(){
   "use strict";
   var SALT="zs-work-2026-v1", EXPECT="1804181850ccb46881b318140ce6107e676c350654d67f1ea1f826eb31ed33be";
-  var ENC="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";
+  var ENC="dvMv5+TzNZRW5EDBKIyHT9bAopO7wfChjack2dfCkdFlvAzNuG6iRgelDrt/MqWdTL3MVd9rmGa78WTlzIPSMjodaOl2dKOt41cyrXlAT2iYhs7q7IaBVeWfLUC3/D6fs7XlT6YzDRBTi2HCB3dH3g3Z8KPuEwBJsoPOTjRjdw3RUjG/JrpPC62ofPbz7B9MAg4xGnbBNlOJHr8JjSUaPj/1JX0oBhUfviUPBVyLVRpwDCGjE2GGwoWjLGIF+bi8VElZPAyaVWoVLENuLyiSwXQo1SLTQzjX9mM0SJex57N2ONhBCfblA6wwHT3xmlZHC01k+gl0prYv3Iqd9QOEAQ5ACMbJTmSzJZ2XRrHqLy1zz7ZUAZ64iGx+Em7LZCbmIeAwmfwDc+tGYhy0VJU9KHRB6plFFkuA0nDE7GzuXPDabTCRrVMZ/QBMwYr5NV4wT5OeSHgEQjwTcvvZb9b8yxUJDyb1PfSwClI0KvuQXgxMeKJxoq3xu5Lj5F3XvD97rvCTRGsd/Nohh8rghOFJGuqOHva/mNfRThi4FKPo0fXAMiny5D5Bm81KLcc2iDuIEHmaG5//KNBfV7bW1V0TK+x6N8Wl8Y/QgkIWfPe8sIoF/wh88zfSDJjbM7eJhNgDwN+euAmkym1/XgjE+JMNILr+QqmKRGxqGlicGSE11Vs58Kk+T+RbU0gitJ/suKcWFrfc9fN2VxzNhDQCmN9h+Mpzk90cXqp26ZnHWSus/0JP0CkUYiw4YzMNJDIDTWEetp+FIZwYuhEVH2RD5ofUz7ebft0f4FyevDNvkFT+67T57hK1RZ/Ou7P8sIADGeIPkQ6/MetDXKz8tRsXMvkvFhZdOcV3xmnhJDDB7XkXot3LMvgIY+voIsjNzJ6DBot6/BDvvm6UiKr/aqg/AGjRC6Bp31EwPA9A7mNZSM/PY8KkgYxO/ptz7Dl7SfgPxLCJxoplt1QPk7A+hMbEkuGeumBDHrDal8PLExyouP2ZuUbknpdxTLps19Z9MSagpQ6xSVO4ZAFj14kyvBoI3t9cQsHqYhWw0q6RrwgDCxxCk6C+x4j55B4BGdA1eTWj61aC69gDFlkHk3M4DhuETOghBgYLLPFqJYxTz4LBD0EZmgDNOAChHJvBH6b0r53vKfwLZbCTs6RL3ASEK0GFzoxdPx0EWq13t0ThCBv7QPCLI+FMnulj2Zujn1mpRbMc3cH8wJ7PVBYC73hUnjSkBJQbuRlhqF6blEacjAgOu75MvTWGSHEjxygaYLmbmENh9SnE1qjE0A1TGpMogCSwt0cruH3JxK6axRTm9Wjckaon1SFjy8FMH3KlT6S/rYozGcqBfgk0OlvpxZKVkMimWlFkEVYvOYlUA0VhaqI11Wc9Zp41oUjCt78bd36dv07tJ0IelJJPHA4rVIHqJ9ZYVFDZSYEWIU5cXSF1GnD7KaGf/2gZEm9NO6JG7Ib/RMIjcPhXXTw31Z2aCyHkn5rBLM1/2+7bFb08sZywEFJIKKD6KAeStRbsEmdLXiiuiRhtNEuh2pxGwyTV6HedhoI7wkwjbsXgcGisivIdi/SncVpSFyQyYkP8ycoW3nNoOd+5uwzUKRDyEn5ch8t2jbO5fBWIdL3GmXzG7oEUINCruzFaNa4APB5lw3r5UeOzxcpRKHZqNqauFI6sA8AP+51ctOWJ4/46vSj2OEptIW/HQWXEaAfN3twlJFmjRa9LRX9nbeHsknQ+4oQNnEHslKqHS651RN0MeH5eRXttnYk1bA4AdZpW3Xz+AiDI+xgRKKpgafQopGbtCbyvkMomXIE7fW3zjNN9kfMaaR1+fdNlObm4b4dIe7RPHS2KaHFpFvUznphOpygIseUr1W+OQq+OzR50H7sKzlB+bC0lkh1s4P82vCGe/MzEGQKYNKEVOeusUDl+xV9cU8lWyK+vSiTyyAue4V18LqBb1ZBP88PFa0Jr4kPH3QhdudnBDyU1vpz8PJeFAepaHhix784aJKUShJBcWHmyPedDpIoSugr/UdrMGD+ySFluLhm+Es7QdpaTUYY1nX4CgH52Z8AP54DNm8K/i3Xeb6+wlk+YaAA1/bR4eZv2tNxIBWEAA7k3p7txg25ind4Gw+flhm4iwy1J6PBK7Cob3ahjSmPD/tUVU8opPhXJJdRArcj0/v3NgWIsjL8lzlGJfHO1Tlto61eSWnQw8T5MVgoVOvlckeBR9Lz/Yhvx8Ds+/yebN4zsdOOf1mR8ebzDNaGJ+wi/O18khge2TW0EQwJ6ScVgRiJEmy/xuoO3wDTMamIDEyYgcI0ilsExJwUHF4LdTfir/AiGgp+RB1sEwx3Xil0T2EClAPJH5V1vrSKSkWGQutR7a3c1SLIk667zv4E2/s1VqWyJW18ALWdkSsQ29VV0DB04v/N3F6zQBb4abeuhEbCNVxJTJncko/VLfFQNEURSUvXVNoMJNPDZFpOKiyZ9IbfwFx/Iji7S0azI5ygvJXNwu+5S25cmikLlghjqtITFs6kM7XfDPGbzBXhtI0/iJx/AuyE0e8TwmnUbvbXoGpP/XEfyCQ2kovo2B3S67cHEE8MqIAzAP1YtrNi/Axk7z0RAESaUSfK9yIO6YGe3TNc16nuaOCAIu/gGYbEP8d+mC6pS7GybBuMisuFWBdArV3CJaNQSjkP9Jr6MV60T1C/bmhDjweBKLe9rUmr2LzMZdUwKtH2y+BCX1xvgOTnFY1X0Cdmhl3ZoswWpXtl8pUGD6vNnOn1pN2rdRV9OgPVlIAm+S4RiazCmJBdCpe6c8urZc1VqxW2d9yKilyq0yohSQnc+7LIZpHQ28s4S+S08Xq/buf1t07piaPnEhKMjnPw6YCsQ0ASdAcS2CYQELJLZVXFrl26RHv0/YzkheDzu/ZsUqs50WaP57KeTsf7u3KScwqoroDw6ULR1E5phFs6EgtLMyNIwH/P+2+BJJV3w3dhBwtrjvvBilTwJFLR1KkghosfFWumH1gS1XQLgYDa204iEQg+h8E27LAWtxsV2zMeUtWr9vBodNutwxpGkyTAM51kOw7HfA2L53iOY99bUrMlqP0rXDIYVm77Fi51pY63xZF5lhoRCWQoneWtWg/xGiDW21BT+QsnWzPgowlhITuzriCCfn5uFHTcowfcZHxc2teQA88JLe/vCoMW9dFd1PljmAN+zLkxONby+r7ziYd+ZSktDuQqR6f/9qJ3DNJXvaEK0GcW270CnxV3N0jdSlY/+UlwJ5rSE9IoGijJmVUPC7POShrWAaeNsSYR2X1GrgFwXMwva9sfpAn6ja2uhvGYDDAiti4l98pm3Oec2VtNM6h+GomWePXl7ejNlrHpq";
   var AUTH="zs_work_auth", DATAK="zs_work_data";
   function hex(buf){return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0")}).join("");}
   function b64bytes(s){var a=atob(s),u=new Uint8Array(a.length);for(var i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return u;}
@@ -251,7 +281,8 @@ nav .it.on{color:var(--cyan)}
       t=D.todos.map(function(x,i){return {id:"t0_"+i,t:x.t,p:x.p,d:x.d,done:""};});
       save("todos",t);
     }
-    S={day:today(),tab:"rec",open:-1,doneOpen:false,recOpen:true,todos:t,visits:ls("visits",{})};
+    S={day:today(),tab:"rec",open:-1,doneOpen:false,recOpen:true,todos:t,
+       visits:ls("visits",{}),quick:ls("quick",{})};
     document.getElementById("day").value=S.day;
     renderAll();
   }
@@ -261,13 +292,99 @@ nav .it.on{color:var(--cyan)}
   function vHas(v){return v&&((v.who||[]).length+(v.act||[]).length+(v.deal||[]).length+(v.prog||[]).length+(v.note?1:0))>0;}
   function vCount(v){return v?((v.who||[]).length+(v.act||[]).length+(v.deal||[]).length+(v.prog||[]).length+(v.note?1:0)):0;}
 
-  function renderAll(){renderStat();renderBranches();renderRec();renderTodos();renderNav();}
+  /* ---------- 关键字提取 + 语音 ---------- */
+  function extractKeywords(text){
+    var src=text||"", found=[], terms=[];
+    ["product","action","branch","people"].forEach(function(g){
+      (D.kw[g]||[]).forEach(function(w){terms.push(w);});
+    });
+    terms.forEach(function(w){var i=src.indexOf(w);if(i>=0)found.push({w:w,p:i});});
+    var re=/\d+\s*[×xX*＊]\s*\d+|\d+\s*万|\d+\s*年交/g,m;
+    while((m=re.exec(src))!==null)found.push({w:m[0].replace(/\s/g,""),p:m.index});
+    found.sort(function(a,b){return a.p-b.p||b.w.length-a.w.length;});
+    var out=[];
+    found.forEach(function(o){
+      var covered=out.some(function(x){return x.w.indexOf(o.w)>=0;});
+      if(!covered)out.push(o);
+    });
+    return out.map(function(o){return o.w;});
+  }
+  function branchOf(text){
+    var b="";
+    D.branches.forEach(function(x){if(text.indexOf(x.n)>=0)b=x.n;});
+    if(!b)D.branches.forEach(function(x){
+      x.p.forEach(function(n){if(text.indexOf(n)>=0)b=x.n;});
+    });
+    return b;
+  }
+  function autoCheck(kw,b){
+    var v=vOf(b),changed=false;
+    ["act","deal"].forEach(function(g){
+      D.opts[g].forEach(function(o){
+        if(kw.some(function(k){return o.indexOf(k)>=0;})&&v[g].indexOf(o)<0){v[g].push(o);changed=true;}
+      });
+    });
+    if(kw.length&&v.note.indexOf(kw.join(""))<0){
+      v.note=(v.note?v.note+"\n":"")+kw.join("");changed=true;
+    }
+    if(changed)save("visits",S.visits);
+    return changed;
+  }
+  function showKw(kw){
+    var box=document.getElementById("kwBox");box.hidden=false;
+    box.innerHTML='<div class="kt">抓到的关键字'+(kw.length?"（点「识别并记下」存档）":"（没匹配到，原文也会存）")+"</div>"+
+      (kw.length?kw.map(function(k){return '<span class="kw">'+esc(k)+"</span>";}).join(""):
+       '<div class="qtip2">词库里没有的词留原文，不硬猜。</div>');
+  }
+  function quickOf(){if(!S.quick[S.day])S.quick[S.day]=[];return S.quick[S.day];}
+  function renderQuick(){
+    var q=quickOf(),box=document.getElementById("quickList");
+    document.getElementById("quickTag").textContent=q.length?q.length+" 条":"";
+    if(!q.length){box.innerHTML='<div class="empty">还没写。上面打字或说话，抓完关键字就存这儿。</div>';return;}
+    var h="";
+    q.forEach(function(r,i){
+      h+='<div class="qitem"><div class="qi">'+
+        (r.branch?'<b style="color:var(--txt)">'+esc(r.branch)+" · </b>":"")+
+        (r.kw.length?'<span class="qk">'+esc(r.kw.join(""))+"</span><br>":"")+
+        '<span style="color:var(--mut2)">'+esc(r.text)+(r.at?"（"+esc(r.at)+"）":"")+"</span>"+
+        '</div><div class="qd" data-q="'+i+'">×</div></div>';
+    });
+    box.innerHTML=h;
+    box.querySelectorAll("[data-q]").forEach(function(el){
+      el.onclick=function(){q.splice(+el.dataset.q,1);save("quick",S.quick);renderAll();};
+    });
+  }
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition, rec=null, listening=false;
+  function setMic(on){
+    listening=on;var b=document.getElementById("micBtn");
+    b.classList.toggle("rec",on);
+    b.textContent=on?"🎤 在听… 再点一下停":"🎤 按住说 / 点一下开始";
+  }
+  function setupMic(){
+    var btn=document.getElementById("micBtn");
+    if(!SR){btn.textContent="🎤 此浏览器不支持语音，直接打字";btn.disabled=true;return;}
+    btn.onclick=function(){
+      if(listening){if(rec)rec.stop();return;}
+      rec=new SR();rec.lang="zh-CN";rec.continuous=false;rec.interimResults=true;
+      var base=document.getElementById("quickInput").value.trim();
+      rec.onresult=function(e){
+        var t="";for(var i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;
+        var box=document.getElementById("quickInput");
+        box.value=(base?base+" ":"")+t;showKw(extractKeywords(box.value));
+      };
+      rec.onerror=function(ev){toast("语音没听清："+(ev.error||"换个浏览器或直接打字"));setMic(false);};
+      rec.onend=function(){setMic(false);};
+      try{rec.start();setMic(true);}catch(e){toast("语音起不来，直接打字");setMic(false);}
+    };
+  }
+
+  function renderAll(){renderStat();renderBranches();renderRec();renderQuick();renderTodos();renderNav();}
 
   function renderStat(){
     var v=visits(),places=0,items=0;
     D.branches.forEach(function(b){var x=v[b.n];if(vHas(x)){places++;items+=vCount(x);}});
     document.getElementById("stPlace").textContent=places;
-    document.getElementById("stItem").textContent=items;
+    document.getElementById("stItem").textContent=items+(S.quick[S.day]||[]).length;
     document.getElementById("stTodo").textContent=S.todos.filter(function(t){return !t.done;}).length;
     document.getElementById("brTag").textContent=places+" / "+D.branches.length+" 处有记录";
   }
@@ -296,7 +413,8 @@ nav .it.on{color:var(--cyan)}
           h+='<div class="grp"><div class="gt">'+g[1]+"</div><div class=\"chips\">"+
              chipsHtml(g[0],(x||{})[g[0]],g[2],g[3])+"</div></div>";
         });
-        h+='<textarea class="note" id="noteBox" placeholder="补一句话，比如今天具体聊到哪、下一步干啥">'+esc((x||{}).note||"")+"</textarea>";
+        h+='<div class="gt" style="margin-top:12px">弄了些什么事 · 写清楚</div>';
+        h+='<textarea class="note" id="noteBox" placeholder="把今天具体做了什么、聊到哪、下一步干啥写清楚；也可以按上面的麦克风说话">'+esc((x||{}).note||"")+"</textarea>";
         h+='<button class="clr" data-clear="'+i+'">清掉这处今天的记录</button>';
         p.innerHTML=h;el.appendChild(p);
       }
@@ -377,6 +495,25 @@ nav .it.on{color:var(--cyan)}
     document.getElementById("navTodo").className="it"+(S.tab==="todo"?" on":"");
   }
 
+  document.getElementById("quickInput").addEventListener("input",function(){
+    showKw(extractKeywords(this.value));
+  });
+  document.getElementById("quickSave").onclick=function(){
+    var text=document.getElementById("quickInput").value.trim();
+    if(!text){toast("先写一句，或按麦克风说话");return;}
+    var kw=extractKeywords(text),b=branchOf(text);
+    quickOf().push({text:text,kw:kw,branch:b,at:new Date().toTimeString().slice(0,5)});
+    save("quick",S.quick);
+    if(b){
+      var v=vOf(b);
+      if(v.note.indexOf(text)<0)v.note=(v.note?v.note+"\n":"")+text;
+      autoCheck(kw,b);
+    }
+    document.getElementById("quickInput").value="";
+    showKw(kw);renderAll();
+    toast(kw.length?"已记下，抓到 "+kw.length+" 个关键字":"已记下原文");
+  };
+  setupMic();
   document.getElementById("navRec").onclick=function(){S.tab="rec";renderNav();window.scrollTo(0,0);};
   document.getElementById("navTodo").onclick=function(){S.tab="todo";renderNav();window.scrollTo(0,0);};
   document.getElementById("day").onchange=function(){S.day=this.value||today();S.open=-1;renderAll();};
@@ -393,7 +530,7 @@ nav .it.on{color:var(--cyan)}
     if(e.key==="Enter")document.getElementById("todoAdd").click();});
 
   document.getElementById("btnExport").onclick=function(){
-    var payload={v:2,exported:today(),todos:S.todos,visits:S.visits};
+    var payload={v:3,exported:today(),todos:S.todos,visits:S.visits,quick:S.quick};
     var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"});
     var url=URL.createObjectURL(blob),a=document.createElement("a");
     a.href=url;a.download="workbench-"+today()+".json";document.body.appendChild(a);a.click();
@@ -412,6 +549,12 @@ nav .it.on{color:var(--cyan)}
         if(d.visits)Object.keys(d.visits).forEach(function(day){
           if(!S.visits[day])S.visits[day]={};
           Object.keys(d.visits[day]).forEach(function(b){S.visits[day][b]=d.visits[day][b];});
+        });
+        if(d.quick)Object.keys(d.quick).forEach(function(day){
+          if(!S.quick[day])S.quick[day]=[];
+          var have={};S.quick[day].forEach(function(x){have[x.text+"|"+x.at]=1;});
+          (d.quick[day]||[]).forEach(function(x){if(x&&x.text&&!have[x.text+"|"+x.at])S.quick[day].push(x);});
+          save("quick",S.quick);
         });
         save("todos",S.todos);save("visits",S.visits);renderAll();toast("导入完成");
       }catch(e){toast("文件不对，导出什么就导什么");}
