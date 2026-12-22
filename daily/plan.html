@@ -41,21 +41,30 @@ border-radius:var(--r);padding:15px;margin-bottom:14px}
 .doc{border-bottom:1px solid var(--line);padding:12px 4px;cursor:pointer}
 .doc:last-child{border-bottom:none}
 .doc .t{font-size:14px;font-weight:700}
-.doc .p{font-size:12px;color:var(--mut);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc .p{font-size:12px;color:var(--cyan);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc .x{font-size:12px;color:var(--mut);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .doc .d{font-size:11px;color:var(--mut2);margin-top:4px}
 .mask{position:fixed;inset:0;background:rgba(3,6,16,.72);z-index:80}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:90;max-height:86vh;overflow-y:auto;
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:90;max-height:88vh;overflow-y:auto;
 background:#101731;border:1px solid var(--line2);border-bottom:none;border-radius:20px 20px 0 0;
 padding:16px 15px calc(22px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
-.sheet-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sheet-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .sheet-hd .who{font-size:17px;font-weight:800}
 .sheet-hd button{margin-left:auto;background:var(--panel2);border:1px solid var(--line);color:var(--txt);
 width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
-.sheet label{font-size:12px;color:var(--mut);display:block;margin:10px 0 5px}
+.sheet label{font-size:12px;color:var(--mut);display:block;margin:12px 0 6px;font-weight:600}
 .sheet input,.sheet textarea{width:100%;font-size:14px;color:var(--txt);background:var(--panel2);
 border:1px solid var(--line);border-radius:var(--r2);padding:10px;outline:none}
-.sheet textarea{min-height:170px;resize:vertical;line-height:1.6}
-.acts{display:flex;gap:9px;margin-top:14px}
+.sheet textarea{min-height:120px;resize:vertical;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:7px 11px;border-radius:20px;border:1px solid var(--line);
+background:var(--panel2);color:var(--mut);cursor:pointer;min-height:32px;display:flex;align-items:center}
+.chip.on{background:rgba(56,225,255,.17);border-color:rgba(56,225,255,.5);color:var(--cyan);font-weight:700}
+.srow{display:flex;gap:7px;margin-top:7px}
+.srow input{flex:1;min-width:0}
+.srow .btn{padding:9px 12px;white-space:nowrap}
+.tip{font-size:11px;color:var(--mut2);line-height:1.6;margin:6px 0 0}
+.acts{display:flex;gap:9px;margin-top:16px}
 .acts .btn{flex:1;text-align:center}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,14,26,.94);
 border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
@@ -70,7 +79,7 @@ background:rgba(20,30,60,.96);border:1px solid var(--line2);color:var(--txt);fon
 <body>
 <script>if(sessionStorage.getItem("zs_work_auth")!=="1")location.replace("./");</script>
 <div class="wrap">
-  <header><div class="l"><div class="ttl">计划书</div><div class="sub">写草稿、存本机，以后要加东西就往这儿加</div></div>
+  <header><div class="l"><div class="ttl">计划书</div><div class="sub">选产品、定交法、金额自己填，写完存本机</div></div>
     <button class="btn pri" id="btnNew">新建</button></header>
   <div class="privacy">内容只存在这台设备浏览器里，不上传、不联网</div>
   <section class="card">
@@ -86,66 +95,96 @@ background:rgba(20,30,60,.96);border:1px solid var(--line2);color:var(--txt);fon
 <div class="mask" id="mask" hidden></div>
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-hd"><div class="who" id="who"></div><button id="close">×</button></div>
-  <label>标题</label><input id="title" maxlength="60" placeholder="起个名字">
-  <label>内容</label><textarea id="body" placeholder="想写什么写什么"></textarea>
+  <label>是哪个产品</label>
+  <div class="chips" id="prodRow"></div>
+  <div class="srow"><input id="prodCustom" maxlength="30" placeholder="不在上面？自己输入产品名"><button class="btn" id="prodAdd">用这个</button></div>
+  <label>交法</label>
+  <div class="chips" id="payRow"></div>
+  <label>金额是多少 · 自己填</label>
+  <input id="amt" type="text" inputmode="decimal" placeholder="例如 50万、200万、50×3">
+  <label>标题</label><input id="title" maxlength="60" placeholder="留空会自动按产品、交法、金额起名">
+  <label>备注 / 内容</label><textarea id="body" placeholder="想写什么写什么，比如给谁做的、进展到哪"></textarea>
+  <div class="tip">产品与交法从首页登录后带过来；也可以自己输入。</div>
   <div class="acts"><button class="btn" id="del">删除</button><button class="btn pri" id="save">保存</button></div>
 </div>
 <script>
 (function(){
   "use strict";
   var K="plan_v1_docs";
+  var D=null;try{D=JSON.parse(sessionStorage.getItem("zs_work_data")||"null");}catch(e){D=null;}
+  var PRODS=(D&&D.opts&&D.opts.deal)?D.opts.deal.slice():[];
+  var PAYS=(D&&D.opts&&D.opts.pay)?D.opts.pay.slice():[];
   function ls(){try{var s=localStorage.getItem(K);return s?JSON.parse(s):[];}catch(e){return [];}}
   function save(d){try{localStorage.setItem(K,JSON.stringify(d));}catch(e){toast("存不了");}}
   function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove();},1800);}
   var docs=ls(),cur=null;
   function stamp(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}
+  function summary(d){return [d.prod,d.pay,d.amt].filter(Boolean).join(" · ");}
   function render(){
     document.getElementById("cnt").textContent=docs.length+" 篇";
     var box=document.getElementById("list");box.innerHTML="";
     if(!docs.length){box.innerHTML='<div class="empty">还没有草稿，右上角「新建」</div>';return;}
     docs.slice().sort(function(a,b){return b.up<a.up?-1:1;}).forEach(function(d){
       var el=document.createElement("div");el.className="doc";
-      el.innerHTML='<div class="t"></div><div class="p"></div><div class="d"></div>';
+      el.innerHTML='<div class="t"></div><div class="p"></div><div class="x"></div><div class="d"></div>';
       el.querySelector(".t").textContent=d.title||"未命名";
-      el.querySelector(".p").textContent=(d.body||"").replace(/\n/g," ").slice(0,60)||"（空）";
+      el.querySelector(".p").textContent=summary(d)||"（还没选产品 / 交法 / 金额）";
+      el.querySelector(".x").textContent=(d.body||"").replace(/\n/g," ").slice(0,60)||"";
       el.querySelector(".d").textContent=d.up;
       el.onclick=function(){open(d.id);};
       box.appendChild(el);
     });
   }
+  function chipRow(id,items,sel,field){
+    var box=document.getElementById(id);box.innerHTML="";
+    if(!items.length){box.innerHTML='<div class="empty">先在首页登录一次，词表会带过来；也可以自己输入</div>';return;}
+    items.forEach(function(x){
+      var e=document.createElement("div");e.className="chip"+(x===sel?" on":"");e.textContent=x;
+      e.onclick=function(){cur[field]=(cur[field]===x?"":x);chipRow(id,items,cur[field],field);};
+      box.appendChild(e);
+    });
+  }
   function open(id){
-    cur=id;var d=docs.filter(function(x){return x.id===id;})[0];if(!d)return;
-    document.getElementById("who").textContent="编辑草稿";
-    document.getElementById("title").value=d.title||"";
-    document.getElementById("body").value=d.body||"";
-    document.getElementById("del").hidden=false;
+    var d=id?docs.filter(function(x){return x.id===id;})[0]:null;
+    cur={id:d?d.id:("p"+Date.now()+"_"+Math.floor(Math.random()*1000)),
+         prod:d?(d.prod||""):"",pay:d?(d.pay||""):""};
+    var prods=PRODS.slice();if(cur.prod&&prods.indexOf(cur.prod)<0)prods.push(cur.prod);
+    document.getElementById("who").textContent=d?"编辑草稿":"新建草稿";
+    document.getElementById("title").value=d?(d.title||""):"";
+    document.getElementById("body").value=d?(d.body||""):"";
+    document.getElementById("amt").value=d?(d.amt||""):"";
+    document.getElementById("prodCustom").value="";
+    chipRow("prodRow",prods,cur.prod,"prod");
+    chipRow("payRow",PAYS,cur.pay,"pay");
     document.getElementById("mask").hidden=false;document.getElementById("sheet").hidden=false;
   }
-  function close(){document.getElementById("mask").hidden=true;document.getElementById("sheet").hidden=true;cur=null;}
-  document.getElementById("btnNew").onclick=function(){
-    var d={id:"p"+Date.now()+Math.floor(Math.random()*1000),title:"",body:"",up:stamp()};
-    docs.push(d);save(docs);render();open(d.id);
-  };
-  document.getElementById("save").onclick=function(){
-    var d=docs.filter(function(x){return x.id===cur;})[0];if(!d)return;
-    d.title=document.getElementById("title").value.trim();
-    d.body=document.getElementById("body").value;
-    d.up=stamp();save(docs);render();close();toast("已存本机");
-  };
-  document.getElementById("del").onclick=function(){
-    docs=docs.filter(function(x){return x.id!==cur;});save(docs);render();close();
-  };
+  function close(){document.getElementById("mask").hidden=true;document.getElementById("sheet").hidden=true;render();}
+  document.getElementById("btnNew").onclick=function(){open(null);};
   document.getElementById("close").onclick=close;
   document.getElementById("mask").onclick=close;
+  document.getElementById("prodAdd").onclick=function(){
+    var t=document.getElementById("prodCustom").value.trim();if(!t){toast("先输入产品名");return;}
+    cur.prod=t;var prods=PRODS.slice();if(prods.indexOf(t)<0)prods.push(t);
+    chipRow("prodRow",prods,cur.prod,"prod");toast("已选上");
+  };
+  document.getElementById("save").onclick=function(){
+    var d=docs.filter(function(x){return x.id===cur.id;})[0];
+    if(!d){d={id:cur.id,title:"",body:"",prod:"",pay:"",amt:"",up:""};docs.push(d);}
+    d.prod=cur.prod||"";d.pay=cur.pay||"";d.amt=document.getElementById("amt").value.trim();
+    d.body=document.getElementById("body").value;
+    d.title=document.getElementById("title").value.trim()||summary(d)||"未命名";
+    d.up=stamp();save(docs);close();toast("已存");
+  };
+  document.getElementById("del").onclick=function(){
+    docs=docs.filter(function(x){return x.id!==cur.id;});save(docs);close();toast("已删除");
+  };
   document.getElementById("btnExport").onclick=function(){
-    var text=docs.map(function(d){return "【"+(d.title||"未命名")+"】 "+d.up+"\n"+(d.body||"");}).join("\n\n----------\n\n")||"（还没有草稿）";
-    try{var blob=new Blob([text],{type:"text/plain;charset=utf-8"});var u=URL.createObjectURL(blob);
-      var a=document.createElement("a");a.href=u;a.download="计划书草稿.txt";document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(u);},1000);}catch(e){}
-    toast("已下载");
+    var blob=new Blob([JSON.stringify({v:2,exported:stamp(),docs:docs},null,2)],{type:"application/json;charset=utf-8"});
+    var url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download="plan-"+stamp().slice(0,10)+".json";document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(url);a.remove();},500);toast("已导出");
   };
   render();
-  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
 })();
 </script>
 </body>

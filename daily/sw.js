@@ -1,4 +1,4 @@
-const C = 'zs-work-v6';
+const C = 'zs-work-v7';
 const SHELL = ['./', './index.html', './plan.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
